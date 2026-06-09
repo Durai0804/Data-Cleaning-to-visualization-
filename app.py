@@ -9,6 +9,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
+import traceback
 from flask import Flask, render_template, request, redirect, url_for, send_from_directory, flash
 from werkzeug.utils import secure_filename
 from agentic_workflow import AgenticWorkflow
@@ -36,7 +37,6 @@ def index():
             flash("Please choose a data file to upload.")
             return redirect(request.url)
 
-        # Restrict to some common data formats
         allowed_exts = {".csv", ".xlsx", ".xls", ".json", ".parquet"}
         original_name = file.filename
         name, ext = os.path.splitext(original_name)
@@ -50,17 +50,20 @@ def index():
         saved_path = os.path.join(UPLOAD_FOLDER, saved_name)
         file.save(saved_path)
 
-        # Run the agentic workflow
-        workflow = AgenticWorkflow(use_ai=True)
-        output_name = os.path.splitext(saved_name)[0]
-        results = workflow.run_workflow(
-            input_file=saved_path,
-            output_name=output_name,
-            auto_clean=True,
-            auto_visualize=True,
-        )
+        try:
+            workflow = AgenticWorkflow(use_ai=True)
+            output_name = os.path.splitext(saved_name)[0]
+            results = workflow.run_workflow(
+                input_file=saved_path,
+                output_name=output_name,
+                auto_clean=True,
+                auto_visualize=True,
+            )
+        except Exception as e:
+            traceback.print_exc()
+            flash(f"Workflow failed: {str(e)}")
+            return redirect(request.url)
 
-        # Extract cleaned file and visualization paths from results
         cleaned_file = None
         viz_files = []
         report_file = None
@@ -73,7 +76,6 @@ def index():
 
         report_file = f"output/{output_name}_workflow_report.json"
 
-        # Render page with links to outputs
         return render_template(
             "index.html",
             uploaded=True,

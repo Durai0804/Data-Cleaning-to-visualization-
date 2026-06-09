@@ -139,13 +139,12 @@ class DataCleaningAgent:
                 col = action.split(':')[1]
                 if col in cleaned_df.columns:
                     if col in analysis['numeric_columns']:
-                        # Use median for numeric columns
-                        cleaned_df[col].fillna(cleaned_df[col].median(), inplace=True)
+                        cleaned_df[col] = cleaned_df[col].fillna(cleaned_df[col].median())
                         self.cleaning_log.append(f"Imputed missing values in '{col}' with median")
                     else:
-                        # Use mode for categorical columns
-                        mode_value = cleaned_df[col].mode()[0] if len(cleaned_df[col].mode()) > 0 else 'Unknown'
-                        cleaned_df[col].fillna(mode_value, inplace=True)
+                        mode_val = cleaned_df[col].mode()
+                        mode_value = mode_val.iloc[0] if len(mode_val) > 0 else 'Unknown'
+                        cleaned_df[col] = cleaned_df[col].fillna(mode_value)
                         self.cleaning_log.append(f"Imputed missing values in '{col}' with mode")
         
         # Step 4: Handle outliers (cap at IQR bounds)

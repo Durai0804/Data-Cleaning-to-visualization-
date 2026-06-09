@@ -19,16 +19,11 @@ import json
 
 
 def convert_to_native_types(obj):
-    """
-    Convert numpy/pandas types to native Python types for JSON serialization
-    
-    Args:
-        obj: Object that may contain numpy/pandas types
-        
-    Returns:
-        Object with native Python types
-    """
-    if isinstance(obj, (np.integer, np.int64, np.int32, np.int16, np.int8)):
+    if isinstance(obj, dict):
+        return {key: convert_to_native_types(value) for key, value in obj.items()}
+    elif isinstance(obj, (list, tuple)):
+        return [convert_to_native_types(item) for item in obj]
+    elif isinstance(obj, (np.integer, np.int64, np.int32, np.int16, np.int8)):
         return int(obj)
     elif isinstance(obj, (np.floating, np.float64, np.float32, np.float16)):
         return float(obj)
@@ -36,14 +31,18 @@ def convert_to_native_types(obj):
         return bool(obj)
     elif isinstance(obj, np.ndarray):
         return obj.tolist()
-    elif isinstance(obj, dict):
-        return {key: convert_to_native_types(value) for key, value in obj.items()}
-    elif isinstance(obj, (list, tuple)):
-        return [convert_to_native_types(item) for item in obj]
-    elif pd.isna(obj):
-        return None
+    elif isinstance(obj, (np.generic,)):
+        return obj.item()
     else:
-        return obj
+        try:
+            if isinstance(obj, float) and (obj != obj):
+                return None
+            return obj
+        except Exception:
+            try:
+                return str(obj)
+            except Exception:
+                return None
 
 
 class AgenticWorkflow:
