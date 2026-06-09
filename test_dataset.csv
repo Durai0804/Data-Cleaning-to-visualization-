@@ -1,0 +1,32 @@
+order_id,customer_segment,region,order_date,sales,quantity,discount,profit
+1001,Consumer,East,2024-01-03,250.5,3,0.0,45.2
+1002,Corporate,West,2024-01-04,1340.0,10,0.15,210.3
+1003,Home Office,Central,2024-01-06,89.9,2,0.0,12.5
+1004,Consumer,South,2024-01-07,560.0,5,0.2,-30.1
+1005,Consumer,East,2024-01-09,45.0,1,0.0,5.2
+1006,Corporate,West,2024-01-11,1760.0,12,0.1,280.4
+1007,Home Office,Central,2024-01-12,320.0,4,0.05,40.6
+1008,Consumer,South,2024-01-13,980.3,8,0.0,122.0
+1009,Consumer,East,2024-01-15,15.0,1,0.0,1.5
+1010,Corporate,West,2024-01-16,2475.0,15,0.25,-150.0
+1011,Home Office,Central,2024-01-17,640.0,6,0.0,84.0
+1012,Consumer,South,2024-01-18,120.0,2,0.0,18.0
+1013,Consumer,East,2024-01-20,300.0,3,0.1,20.0
+1014,Corporate,West,2024-01-21,1890.0,11,0.05,260.0
+1015,Home Office,Central,2024-01-22,72.0,1,0.0,8.5
+1016,Consumer,South,2024-01-23,450.0,4,0.2,-10.0
+1017,Consumer,East,2024-01-25,230.0,2,0.0,30.0
+1018,Corporate,West,2024-01-26,3100.0,20,0.3,-400.0
+1019,Home Office,Central,2024-01-27,510.0,5,0.0,70.0
+1020,Consumer,South,2024-01-28,95.0,1,0.0,9.0
+1021,Consumer,East,2024-01-29,180.0,2,0.15,5.0
+1022,Corporate,West,2024-01-30,2150.0,13,0.1,250.0
+1023,Home Office,Central,2024-01-31,420.0,3,0.0,60.0
+1024,Consumer,South,2024-02-01,9999.0,50,0.0,2000.0
+1025,Consumer,East,2024-02-02,0.0,1,0.0,-5.0
+1026,Corporate,West,2024-02-03,1575.0,9,0.2,-80.0
+1027,Home Office,Central,2024-02-04,360.0,4,0.0,55.0
+1028,Consumer,South,2024-02-05,240.0,2,0.0,28.0
+1029,Consumer,East,2024-02-06,510.0,5,0.05,60.0
+1030,Corporate,West,2024-02-07,1899.0,10,0.0,300.0
+
