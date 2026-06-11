@@ -2,24 +2,24 @@
 # All packages are free and open-source
 
 # Data manipulation
-pandas>=2.0.0
-numpy>=1.24.0
+pandas>=2.0.0,<3.0.0
+numpy>=1.24.0,<2.0.0
 
 # Data visualization
-matplotlib>=3.7.0
-seaborn>=0.12.0
+matplotlib>=3.7.0,<4.0.0
+seaborn>=0.12.0,<1.0.0
 
 # File I/O
 openpyxl>=3.1.0  # For Excel file support
 pyarrow>=12.0.0  # For Parquet file support
 
 # HTTP requests for AI API (optional)
-requests>=2.31.0
+requests>=2.31.0,<3.0.0
 
 # Progress bars (optional but nice)
 tqdm>=4.65.0
 
 # Web application
-Flask>=3.0.0
-werkzeug>=3.0.0
+Flask>=3.0.0,<4.0.0
+werkzeug>=3.0.0,<4.0.0
 gunicorn>=21.2.0

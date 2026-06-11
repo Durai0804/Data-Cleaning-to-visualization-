@@ -60,5 +60,9 @@ instance/
 *.rar
 *.zip
 
+# Deployment
+.vercel
+.render
+
 # Nested folder (extraction artifact)
 /Data-cleaning-to-Visualization-main/
